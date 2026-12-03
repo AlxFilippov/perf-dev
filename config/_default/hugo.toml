@@ -73,10 +73,10 @@ googleAnalytics = "G-1RFXW9H9YF"
 [languages]
 
   [languages.en]
-    languageName = "English"
+    label = "English"
     weight = 1
     contentDir = "content/english"
   [languages.ru]
-    languageName = "Russian"
+    label = "Russian"
     weight = 2
     contentDir = "content/russian"
