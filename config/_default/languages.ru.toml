@@ -1,6 +1,6 @@
 disabled = false
-languageCode = "ru"
-languageName = "Russian"
+locale = "ru"
+label = "Russian"
 weight = 2
 title = "PerfDev"
 
