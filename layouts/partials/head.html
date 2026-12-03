@@ -1,4 +1,4 @@
-{{/* Copy of themes/blowfish/layouts/partials/head.html (Blowfish v3.11.0); only the home title is changed. Re-sync when updating the theme. */}}
+{{/* Copy of themes/blowfish/layouts/partials/head.html (Blowfish v3.11.0); changed: home title, default social image skipped when front matter sets images. Re-sync when updating the theme. */}}
 <head>
   <meta charset="utf-8">
   {{ with .Site.Language.Params.htmlCode | default .Site.Language.Locale }}
@@ -87,7 +87,8 @@
       {{ $featureImage = $pageImages.GetMatch . }}
     {{ end }}
   {{ end }}
-  {{ if not $featureImage }}
+  {{/* perf-dev override: skip the default when front matter sets images */}}
+  {{ if and (not $featureImage) (not .Params.images) }}
     {{ with .Site.Params.defaultSocialImage }}
       {{ $socialImage := "" }}
       {{ if or (strings.HasPrefix . "http:") (strings.HasPrefix . "https:") }}
