@@ -1,3 +1,7 @@
++++
+seoTitle = "PerfDev — Android Performance: Perfetto, Jank, Macrobenchmark"
++++
+
 **My Android apps on Google Play:**
 
 - [Duplicate Contacts: Preview](https://play.google.com/store/apps/details?id=com.perfdev.duplicatecontacts)

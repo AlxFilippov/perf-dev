@@ -1,0 +1,6 @@
+{{/* hreflang x-default -> English version of translated pages */}}
+{{ if .IsTranslated }}
+  {{ range first 1 (where .AllTranslations "Language.Lang" "en") }}
+    <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+  {{ end }}
+{{ end }}

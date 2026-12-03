@@ -5,10 +5,9 @@ draft = false
 summary = "Learn how to use Frame Timeline in Perfetto to detect jank, analyze traversal and RenderThread duration, and hunt Main Thread lock contentions with SQL queries."
 tags = ["frame-timeline", "perfetto", "android", "jank", "renderthread", "performance", "sql", "choreographer", "surfaceflinger"]
 categories = ["Android Performance"]
+images = ["background_frametimeline.jpg"]
 series = ["Android Performance Analysis"]
 +++
-
-# Frame Timeline: An Entry Point for App Performance Analysis
 
 **Goal:** This article provides an introductory overview of using Frame Timeline to analyze performance issues in Android applications. Frame Timeline is one of the primary starting points for identifying and troubleshooting UI bottlenecks.
 
@@ -21,7 +20,7 @@ series = ["Android Performance Analysis"]
 
 ## Frame Timeline
 
-![Photo](frame-timeline.png)
+![Perfetto Frame Timeline: Expected and Actual Timeline tracks above main thread Choreographer#doFrame, traversal and layout slices with monitor contention](frame-timeline.png)
 
 This is an Android tool that provides information about the sequence of frames and their duration. It allows you to detect **Jank** — dropped frames in animations and the user interface that lead to a negative user experience.
 
@@ -31,7 +30,7 @@ This is an Android tool that provides information about the sequence of frames a
 
 ### Anatomy of the Frame Timeline
 
-![App-Timelines](app-timelines.png)
+![Diagram of an app's Actual Timeline: Choreographer wake-up, app CPU work, GPU submit and post to SurfaceFlinger](app-timelines.png)
 
  **General Workflow**
  - VSync → DisplayEventReceiver receives the event.
@@ -66,13 +65,13 @@ Before diving into the app code, you should **categorize** the involved classes 
 For most cases, the system can be divided into:
 
 * **System UI Layer** — Classes responsible for frame display, rendering, and composition between your app and the OS.
-![Photo](platform_ui.jpg)
+![Android platform UI components: SurfaceFlinger, Looper, TouchEventReceiver, WindowManager, Choreographer, RenderThread, HardwareRenderer, Handler, MessageQueue](platform_ui.jpg)
 * **System DATA Layer** — Classes responsible for data movement and utilization between the app and the system.
-![Photo](platform_data.jpg)
+![Android platform data components: IPC, Garbage Collector, ART, JIT](platform_data.jpg)
 * **App DATA Layer** — Classes you use to move data within your own application.
-![Photo](application_data.png)
+![App data layer libraries: Dagger, Hilt, Room, SQLiteDatabase, Gson, Moshi, kotlinx.serialization, kotlinx.coroutines, OkHttp, RxJava](application_data.png)
 * **App UI Layer** — Classes used to draw and composite the "pretty stuff" your designers requested.
-![Photo](application_ui.jpg)
+![App UI layer components: ViewRootImpl, RecyclerView, Compose Recomposer, LayoutNode, Bitmap, Glide, Coil, Picasso, Canvas](application_ui.jpg)
 
 ##### Bottom-Up vs. Top-Down Analysis?
 
@@ -115,7 +114,7 @@ LIMIT 30
 
 #### Results
 
-![do_frame_met](do_frame_met.png)
+![Perfetto SQL result: frame duration split into animation, layout, sync and draw time in ms](do_frame_met.png)
 
 #### Table Breakdown
 Let's look at the columns:
@@ -167,7 +166,7 @@ ORDER BY total_dur_ms DESC
 
 ##### Query Results
 
-![lock_contention](sql_lock_contention.png)
+![Perfetto SQL result: main thread monitor contention grouped by owner thread and method](sql_lock_contention.png)
 
 #### Breakdown
 > * Take the first row with the highest total lock duration:
