@@ -1,3 +1,7 @@
++++
+seoTitle = "PerfDev — производительность Android: Perfetto, джанк, Macrobenchmark"
++++
+
 **Мои Android-приложения в Google Play:**
 
 - [Duplicate Contacts: Preview](https://play.google.com/store/apps/details?id=com.perfdev.duplicatecontacts)

@@ -5,10 +5,9 @@ draft = false
 summary = "Как использовать Frame Timeline в Perfetto для поиска джанка, анализа traversal и RenderThread и поиска блокировок Main Thread с помощью Perfetto SQL."
 tags = ["frame-timeline", "perfetto", "android", "jank", "renderthread", "производительность", "sql", "choreographer", "surfaceflinger"]
 categories = ["Android Performance"]
+images = ["background_frametimeline.jpg"]
 series = ["Анализ производительности Android"]
 +++
-
-# Frame Timeline как входная точка анализа производительности приложения
 
 **Цель статьи:** Эта статья представляет собой вводный обзор использования Frame Timeline для анализа проблем с производительностью Android-приложений. FrameTimeline - это одна из отправных точек для выявления проблем с производительностью приложений
 
@@ -21,7 +20,7 @@ series = ["Анализ производительности Android"]
 
 ## Frame Timeline
 
-![Photo](frame-timeline.png)
+![Frame Timeline в Perfetto: дорожки Expected и Actual Timeline над слайсами Choreographer#doFrame, traversal и layout главного потока с monitor contention](frame-timeline.png)
 
  Это инструмент в `Android`, предоставляющий информацию о последовательности кадров и их длительности. Он позволяет выявлять `Jank` - просадки в анимации и пользовательском интерфейсе, приводящие к негативному пользовательскому опыту.
 
@@ -31,7 +30,7 @@ series = ["Анализ производительности Android"]
 
 ### Анатомия Frame Timeline
 
-![App-Timelines](app-timelines.png)
+![Схема Actual Timeline приложения: пробуждение от Choreographer, работа CPU, отправка кадра на GPU и в SurfaceFlinger](app-timelines.png)
 
  **Общая схема работы**
  - VSync → DisplayEventReceiver получение события.
@@ -66,13 +65,13 @@ series = ["Анализ производительности Android"]
 Для большинства случаев систему можно поделить на:
 
 * **Системный UI-слой** — классы, которые отвечают за отображение кадра, отрисовку и компоновку этих кадров между вашим приложением и операционной системой.
-![Photo](platform_ui.jpg)
+![UI-компоненты платформы Android: SurfaceFlinger, Looper, TouchEventReceiver, WindowManager, Choreographer, RenderThread, HardwareRenderer, Handler, MessageQueue](platform_ui.jpg)
 * **Системный DATA-слой** — классы, отвечающие за движение данных и их утилизацию между вашим приложением и системой.
-![Photo](platform_data.jpg)
+![Компоненты платформы Android для работы с данными: IPC, Garbage Collector, ART, JIT](platform_data.jpg)
 * **DATA-слой вашего приложения** — классы, которые вы используете для движения данных внутри вашего приложения.
-![Photo](application_data.png)
+![Библиотеки слоя данных приложения: Dagger, Hilt, Room, SQLiteDatabase, Gson, Moshi, kotlinx.serialization, kotlinx.coroutines, OkHttp, RxJava](application_data.png)
 * **UI-слой вашего приложения** — классы, которыми вы пользуетесь для того, чтобы нарисовать и скомпоновать что-то красивое (то, что захотели дизайнеры) в вашем приложении.
-![Photo](application_ui.jpg)
+![Компоненты UI-слоя приложения: ViewRootImpl, RecyclerView, Compose Recomposer, LayoutNode, Bitmap, Glide, Coil, Picasso, Canvas](application_ui.jpg)
 
 ##### Как смотреть на эти слои: от системного уровня к уровню приложения или наоборот?
 
@@ -116,7 +115,7 @@ LIMIT 30
 
 ##### Результат запроса
 
-![do_frame_met](do_frame_met.png)
+![Результат Perfetto SQL: длительность кадров с разбивкой на animation, layout, sync и draw в мс](do_frame_met.png)
 
 ##### Пояснение по таблице 
 
@@ -163,7 +162,7 @@ ORDER BY total_dur_ms DESC
 ```
 
 ##### Результат запроса
-![lock_contention](sql_lock_contention.png)
+![Результат Perfetto SQL: monitor contention главного потока, сгруппированный по потоку-владельцу и методу](sql_lock_contention.png)
 
 ##### Разбор
 > Возьмем 1 строку, т.к она имеет наибольший по времени суммарный лок

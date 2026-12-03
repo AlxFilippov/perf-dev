@@ -23,7 +23,7 @@ replyByEmail = false
 disableImageOptimization = false
 disableImageOptimizationMD = false
 disableTextInHeader = false
-defaultSocialImage = "/android-chrome-512x512.png"
+defaultSocialImage = "img/social-default.jpg"
 backgroundImageWidth = 1200
 
 # defaultBackgroundImage = "IMAGE.jpg" # used as default for background images
