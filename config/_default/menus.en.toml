@@ -63,3 +63,8 @@
 #   name = "Categories"
 #   pageRef = "categories"
 #   weight = 20
+
+[[main]]
+  name = "Apps"
+  pageRef = "apps"
+  weight = 20

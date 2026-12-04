@@ -1,0 +1,18 @@
+{{- /* App card: {{< app name="…" icon="img/apps/x.png" url="…" tags="a, b" >}}Description{{< /app >}} */ -}}
+{{- $name := .Get "name" -}}
+<div class="pd-app not-prose">
+  {{- with resources.Get (.Get "icon") }}
+    {{- $i := .Resize "144x144 webp" }}
+    <img class="pd-app-icon" src="{{ $i.RelPermalink }}" width="72" height="72" alt="{{ $name }}" loading="lazy">
+  {{- end }}
+  <div class="pd-app-body">
+    <h2 class="pd-app-name">{{ $name }}</h2>
+    <div class="pd-app-desc">{{ .Inner | markdownify }}</div>
+    {{- with .Get "tags" }}
+    <div class="pd-app-chips">{{ range split . "," }}<span>{{ trim . " " }}</span>{{ end }}</div>
+    {{- end }}
+  </div>
+  <a class="pd-app-btn" href="{{ .Get "url" }}" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z"/></svg>Google Play
+  </a>
+</div>
