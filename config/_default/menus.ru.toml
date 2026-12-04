@@ -1,0 +1,11 @@
+# -- Main Menu (RU) --
+
+[[main]]
+  name = "Статьи"
+  pageRef = "posts"
+  weight = 10
+
+[[main]]
+  name = "Приложения"
+  pageRef = "apps"
+  weight = 20
